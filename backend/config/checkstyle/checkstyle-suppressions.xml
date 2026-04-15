@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionList Configuration 1.0//EN"
+    "https://checkstyle.org/dtds/suppressions_1_0.dtd">
+<suppressions>
+    <!-- Spring Boot main class requires a public constructor -->
+    <suppress checks="HideUtilityClassConstructor" files="EscapeRoomApplication\.java"/>
+    <!-- Spring @Configuration classes may be empty -->
+    <suppress checks="HideUtilityClassConstructor" files=".*Config\.java"/>
+
+    <!-- ArchUnit test class: only static @ArchTest fields, no instance members -->
+    <suppress checks="HideUtilityClassConstructor" files="ArchitectureTest\.java"/>
+    <!-- ArchUnit convention: @ArchTest fields use descriptive camelCase, not SCREAMING_SNAKE_CASE -->
+    <suppress checks="ConstantName" files="ArchitectureTest\.java"/>
+
+    <!-- Test methods conventionally use underscore-separated naming (given_when_then) -->
+    <suppress checks="MethodName" files=".*Test\.java"/>
+</suppressions>
