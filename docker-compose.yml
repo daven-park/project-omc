@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: escape-room-db
+    environment:
+      POSTGRES_DB: escaperoom
+      POSTGRES_USER: escaperoom
+      POSTGRES_PASSWORD: escaperoom
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U escaperoom -d escaperoom"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
