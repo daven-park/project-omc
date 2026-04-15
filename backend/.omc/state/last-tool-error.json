@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"./gradlew checkstyleMain checkstyleTest 2>&1\",\"timeout\":180000,\"description\":\"Re-run Checkstyle after fixing flyway dependency\"}",
-  "error": "Exit code 1\n> Task :compileJava\n> Task :processResources\n> Task :classes\n> Task :checkstyleMain\n> Task :compileTestJava\n> Task :processTestResources NO-SOURCE\n> Task :testClasses\n\n> Task :checkstyleTest FAILED\n[ant:checkstyle] [ERROR] /Users/buschanny/Desktop/toy/omc-phase1-skeleton/backend/src/test/java/com/escaperoom/arch/ArchitectureTest.java:17:1: Utility classes should not have a public or default constructor. [HideUtilityClassConstructor]\n[ant:checkstyle] [ERROR] /Users/buschanny/Desktop/t...",
-  "timestamp": "2026-04-15T08:14:01.986Z",
-  "retry_count": 1
-}

@@ -25,9 +25,7 @@ dist/
 .env.*.local
 
 # OMC local artifacts
-.omc/state/
-.omc/sessions/
-.omc/drafts/
+**/.omc/
 
 # Credentials
 *.p12
