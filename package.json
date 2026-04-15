@@ -1,0 +1,22 @@
+{
+  "name": "escape-room-root",
+  "private": true,
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.2.1",
+    "@commitlint/config-conventional": "^19.2.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2"
+  },
+  "lint-staged": {
+    "frontend/src/**/*.{ts,tsx,css}": [
+      "prettier --write",
+      "eslint --fix --max-warnings 0"
+    ],
+    "backend/src/**/*.java": [
+      "bash -c 'cd backend && ./gradlew spotlessApply -q'"
+    ]
+  }
+}
