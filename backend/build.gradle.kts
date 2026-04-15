@@ -83,7 +83,3 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-// Ensure spotless runs before compile
-tasks.named("compileJava") {
-    dependsOn("spotlessApply")
-}
