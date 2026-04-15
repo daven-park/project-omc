@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionList Configuration 1.0//EN"
+    "https://checkstyle.org/dtds/suppressions_1_0.dtd">
+<suppressions>
+    <!-- Spring Boot main class requires a public constructor -->
+    <suppress checks="HideUtilityClassConstructor" files="EscapeRoomApplication\.java"/>
+    <!-- Spring @Configuration classes may be empty -->
+    <suppress checks="HideUtilityClassConstructor" files=".*Config\.java"/>
+</suppressions>
