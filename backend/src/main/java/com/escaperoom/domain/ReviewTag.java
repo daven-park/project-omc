@@ -17,33 +17,32 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
     name = "review_tags",
-    uniqueConstraints = @UniqueConstraint(columnNames = {"review_id", "tagged_user_id"})
-)
+    uniqueConstraints = @UniqueConstraint(columnNames = {"review_id", "tagged_user_id"}))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ReviewTag {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "review_id", nullable = false)
-    private Review review;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "review_id", nullable = false)
+  private Review review;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "tagged_user_id", nullable = false)
-    private User taggedUser;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "tagged_user_id", nullable = false)
+  private User taggedUser;
 
-    @Builder
-    public ReviewTag(Review review, User taggedUser) {
-        if (review == null) {
-            throw new IllegalArgumentException("Review must not be null");
-        }
-        if (taggedUser == null) {
-            throw new IllegalArgumentException("Tagged user must not be null");
-        }
-        this.review = review;
-        this.taggedUser = taggedUser;
+  @Builder
+  public ReviewTag(Review review, User taggedUser) {
+    if (review == null) {
+      throw new IllegalArgumentException("Review must not be null");
     }
+    if (taggedUser == null) {
+      throw new IllegalArgumentException("Tagged user must not be null");
+    }
+    this.review = review;
+    this.taggedUser = taggedUser;
+  }
 }

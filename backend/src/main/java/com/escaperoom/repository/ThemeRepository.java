@@ -8,22 +8,22 @@ import org.springframework.data.repository.query.Param;
 
 public interface ThemeRepository extends JpaRepository<Theme, Long> {
 
-    List<Theme> findByStoreId(Long storeId);
+  List<Theme> findByStoreId(Long storeId);
 
-    @Query("""
+  @Query(
+      """
         SELECT t FROM Theme t
         JOIN t.store s
         WHERE s.region = :region
         """)
-    List<Theme> findByRegion(@Param("region") String region);
+  List<Theme> findByRegion(@Param("region") String region);
 
-    @Query("""
+  @Query(
+      """
         SELECT t FROM Theme t
         JOIN t.store s
         WHERE s.region = :region AND s.district = :district
         """)
-    List<Theme> findByRegionAndDistrict(
-        @Param("region") String region,
-        @Param("district") String district
-    );
+  List<Theme> findByRegionAndDistrict(
+      @Param("region") String region, @Param("district") String district);
 }

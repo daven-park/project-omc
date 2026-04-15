@@ -10,15 +10,16 @@ import org.springframework.data.repository.query.Param;
 
 public interface ReviewRepository extends JpaRepository<Review, Long> {
 
-    Page<Review> findByThemeId(Long themeId, Pageable pageable);
+  Page<Review> findByThemeId(Long themeId, Pageable pageable);
 
-    List<Review> findByUserId(Long userId);
+  List<Review> findByUserId(Long userId);
 
-    @Query("""
+  @Query(
+      """
         SELECT AVG(r.rating) FROM Review r
         WHERE r.theme.id = :themeId
         """)
-    Double findAverageRatingByThemeId(@Param("themeId") Long themeId);
+  Double findAverageRatingByThemeId(@Param("themeId") Long themeId);
 
-    long countByThemeId(Long themeId);
+  long countByThemeId(Long themeId);
 }

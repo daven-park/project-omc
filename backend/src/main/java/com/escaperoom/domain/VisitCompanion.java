@@ -17,33 +17,32 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
     name = "visit_companions",
-    uniqueConstraints = @UniqueConstraint(columnNames = {"visit_record_id", "user_id"})
-)
+    uniqueConstraints = @UniqueConstraint(columnNames = {"visit_record_id", "user_id"}))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class VisitCompanion {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "visit_record_id", nullable = false)
-    private VisitRecord visitRecord;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "visit_record_id", nullable = false)
+  private VisitRecord visitRecord;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", nullable = false)
+  private User user;
 
-    @Builder
-    public VisitCompanion(VisitRecord visitRecord, User user) {
-        if (visitRecord == null) {
-            throw new IllegalArgumentException("VisitRecord must not be null");
-        }
-        if (user == null) {
-            throw new IllegalArgumentException("User must not be null");
-        }
-        this.visitRecord = visitRecord;
-        this.user = user;
+  @Builder
+  public VisitCompanion(VisitRecord visitRecord, User user) {
+    if (visitRecord == null) {
+      throw new IllegalArgumentException("VisitRecord must not be null");
     }
+    if (user == null) {
+      throw new IllegalArgumentException("User must not be null");
+    }
+    this.visitRecord = visitRecord;
+    this.user = user;
+  }
 }

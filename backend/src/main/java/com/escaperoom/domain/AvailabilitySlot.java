@@ -21,50 +21,53 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
     name = "availability_slots",
-    uniqueConstraints = @UniqueConstraint(columnNames = {"theme_id", "slot_date", "slot_time"})
-)
+    uniqueConstraints = @UniqueConstraint(columnNames = {"theme_id", "slot_date", "slot_time"}))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class AvailabilitySlot {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "theme_id", nullable = false)
-    private Theme theme;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "theme_id", nullable = false)
+  private Theme theme;
 
-    @Column(name = "slot_date", nullable = false)
-    private LocalDate slotDate;
+  @Column(name = "slot_date", nullable = false)
+  private LocalDate slotDate;
 
-    @Column(name = "slot_time", nullable = false)
-    private LocalTime slotTime;
+  @Column(name = "slot_time", nullable = false)
+  private LocalTime slotTime;
 
-    @Column(nullable = false)
-    private boolean available;
+  @Column(nullable = false)
+  private boolean available;
 
-    @Column(name = "crawled_at", nullable = false)
-    private OffsetDateTime crawledAt;
+  @Column(name = "crawled_at", nullable = false)
+  private OffsetDateTime crawledAt;
 
-    @Builder
-    public AvailabilitySlot(Theme theme, LocalDate slotDate, LocalTime slotTime,
-                            boolean available, OffsetDateTime crawledAt) {
-        if (theme == null) {
-            throw new IllegalArgumentException("Theme must not be null");
-        }
-        if (slotDate == null || slotTime == null) {
-            throw new IllegalArgumentException("Slot date and time must not be null");
-        }
-        this.theme = theme;
-        this.slotDate = slotDate;
-        this.slotTime = slotTime;
-        this.available = available;
-        this.crawledAt = crawledAt != null ? crawledAt : OffsetDateTime.now();
+  @Builder
+  public AvailabilitySlot(
+      Theme theme,
+      LocalDate slotDate,
+      LocalTime slotTime,
+      boolean available,
+      OffsetDateTime crawledAt) {
+    if (theme == null) {
+      throw new IllegalArgumentException("Theme must not be null");
     }
-
-    public void updateAvailability(boolean available) {
-        this.available = available;
-        this.crawledAt = OffsetDateTime.now();
+    if (slotDate == null || slotTime == null) {
+      throw new IllegalArgumentException("Slot date and time must not be null");
     }
+    this.theme = theme;
+    this.slotDate = slotDate;
+    this.slotTime = slotTime;
+    this.available = available;
+    this.crawledAt = crawledAt != null ? crawledAt : OffsetDateTime.now();
+  }
+
+  public void updateAvailability(boolean available) {
+    this.available = available;
+    this.crawledAt = OffsetDateTime.now();
+  }
 }

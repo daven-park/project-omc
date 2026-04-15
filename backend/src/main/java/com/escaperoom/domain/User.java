@@ -20,43 +20,45 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @Column(nullable = false, unique = true, length = 200)
-    private String email;
+  @Column(nullable = false, unique = true, length = 200)
+  private String email;
 
-    @Column(length = 200)
-    private String password;
+  @Column(length = 200)
+  private String password;
 
-    @Column(nullable = false, unique = true, length = 50)
-    private String nickname;
+  @Column(nullable = false, unique = true, length = 50)
+  private String nickname;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private Provider provider;
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false, length = 20)
+  private Provider provider;
 
-    @Column(name = "provider_id", length = 200)
-    private String providerId;
+  @Column(name = "provider_id", length = 200)
+  private String providerId;
 
-    @Builder
-    public User(String email, String password, String nickname,
-                Provider provider, String providerId) {
-        if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException("Email must not be blank");
-        }
-        if (nickname == null || nickname.isBlank()) {
-            throw new IllegalArgumentException("Nickname must not be blank");
-        }
-        this.email = email;
-        this.password = password;
-        this.nickname = nickname;
-        this.provider = provider != null ? provider : Provider.LOCAL;
-        this.providerId = providerId;
+  @Builder
+  public User(
+      String email, String password, String nickname, Provider provider, String providerId) {
+    if (email == null || email.isBlank()) {
+      throw new IllegalArgumentException("Email must not be blank");
     }
-
-    public enum Provider {
-        LOCAL, GOOGLE, KAKAO
+    if (nickname == null || nickname.isBlank()) {
+      throw new IllegalArgumentException("Nickname must not be blank");
     }
+    this.email = email;
+    this.password = password;
+    this.nickname = nickname;
+    this.provider = provider != null ? provider : Provider.LOCAL;
+    this.providerId = providerId;
+  }
+
+  public enum Provider {
+    LOCAL,
+    GOOGLE,
+    KAKAO
+  }
 }

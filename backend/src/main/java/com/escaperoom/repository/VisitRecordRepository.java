@@ -8,13 +8,14 @@ import org.springframework.data.repository.query.Param;
 
 public interface VisitRecordRepository extends JpaRepository<VisitRecord, Long> {
 
-    List<VisitRecord> findByOwnerIdOrderByVisitedAtDesc(Long ownerId);
+  List<VisitRecord> findByOwnerIdOrderByVisitedAtDesc(Long ownerId);
 
-    @Query("""
+  @Query(
+      """
         SELECT DISTINCT vr FROM VisitRecord vr
         LEFT JOIN vr.companions vc
         WHERE vr.owner.id = :userId OR vc.user.id = :userId
         ORDER BY vr.visitedAt DESC
         """)
-    List<VisitRecord> findAllByParticipant(@Param("userId") Long userId);
+  List<VisitRecord> findAllByParticipant(@Param("userId") Long userId);
 }

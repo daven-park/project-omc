@@ -8,9 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface AvailabilitySlotRepository extends JpaRepository<AvailabilitySlot, Long> {
 
-    List<AvailabilitySlot> findByThemeIdAndSlotDateOrderBySlotTime(Long themeId, LocalDate slotDate);
+  List<AvailabilitySlot> findByThemeIdAndSlotDateOrderBySlotTime(Long themeId, LocalDate slotDate);
 
-    Optional<AvailabilitySlot> findByThemeIdAndSlotDateAndSlotTime(
-        Long themeId, LocalDate slotDate, java.time.LocalTime slotTime
-    );
+  Optional<AvailabilitySlot> findByThemeIdAndSlotDateAndSlotTime(
+      Long themeId, LocalDate slotDate, java.time.LocalTime slotTime);
 }

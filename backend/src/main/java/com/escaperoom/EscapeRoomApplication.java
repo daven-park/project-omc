@@ -8,7 +8,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class EscapeRoomApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(EscapeRoomApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(EscapeRoomApplication.class, args);
+  }
 }
