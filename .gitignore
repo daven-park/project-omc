@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Java / Spring Boot
+target/
+*.jar
+*.class
+*.log
+*.war
+*.ear
+.gradle/
+build/
+
+# Node / React
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+
+# OMC local artifacts
+.omc/state/
+.omc/sessions/
+.omc/drafts/
+
+# Credentials
+*.p12
+*.pem
+application-secret.yml
